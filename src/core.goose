@@ -1,4 +1,4 @@
-// goonfig core: shared event model, byte spans, errors, position reporting,
+// goosefig core: shared event model, byte spans, errors, position reporting,
 // UTF-8 validation and dot-path helpers. No heap; every value stays inline.
 
 import std;

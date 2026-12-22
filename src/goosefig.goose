@@ -1,4 +1,4 @@
-// goonfig public API: format detection, parse, dot-path typed getters and
+// goosefig public API: format detection, parse, dot-path typed getters and
 // layered lookup over the INI, JSON and TOML frontends.
 //
 // A Config keeps the caller-owned input slice and the flat event list; no

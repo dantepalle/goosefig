@@ -5,7 +5,7 @@
 
 import std;
 import os;
-import goonfig from "../src";
+import goosefig from "../src";
 
 fn bench_parse(label: const u8[:], src: const u8[:], hint: const u8[:], iters: i64) {
     var acc: i64 = 0;

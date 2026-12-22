@@ -1,8 +1,8 @@
-# goonfig
+# goosefig
 
 **Zero-heap, single-dependency unified config parser (INI, JSON, TOML) for [Goose](https://github.com/aardappel/goose).**
 
-`goonfig` reads `.ini`, `.json`, and `.toml` configuration files through one flat, predictable, heapless API. It uses byte spans into the caller's buffer, an iterative container stack, and reports errors with exact `line:col` positions. It never panics on bad input.
+`goosefig` reads `.ini`, `.json`, and `.toml` configuration files through one flat, predictable, heapless API. It uses byte spans into the caller's buffer, an iterative container stack, and reports errors with exact `line:col` positions. It never panics on bad input.
 
 ---
 
@@ -26,7 +26,7 @@
 
 ```goose
 import std;
-import goonfig from "../src";
+import goosefig from "../src";
 
 fn main() {
     var raw: u8[>..] = [];
@@ -65,7 +65,7 @@ Values are escape-decoded only when read and only when the string has escapes. `
 
 ## API
 
-All public functions are in the `goonfig` package (`src/goonfig.goose`).
+All public functions are in the `goosefig` package (`src/goosefig.goose`).
 
 | Function | Purpose |
 | :--- | :--- |
@@ -107,7 +107,7 @@ All public functions are in the `goonfig` package (`src/goonfig.goose`).
 
 ## Architecture
 
-Goose keeps values inline on data stacks and has no heap allocator. `goonfig` therefore avoids recursive AST trees:
+Goose keeps values inline on data stacks and has no heap allocator. `goosefig` therefore avoids recursive AST trees:
 
 1. **Byte-span offsets:** Keys and raw values are stored as `Span { start, len }` offsets into the caller-owned buffer. No string is copied during parse.
 2. **Iterative state machines:** `ini.goose`, `json.goose`, and `toml.goose` each use an explicit bounded container stack, not recursion.
@@ -117,13 +117,13 @@ Goose keeps values inline on data stacks and has no heap allocator. `goonfig` th
 ### Repository Layout
 
 ```text
-goonfig/
+goosefig/
 ├── src/
 │   ├── core.goose       # Shared events, spans, errors, UTF-8 and escape helpers
 │   ├── ini.goose        # INI frontend
 │   ├── json.goose       # RFC 8259 JSON frontend
 │   ├── toml.goose       # TOML v1.0.0 frontend
-│   └── goonfig.goose    # Public API: detect, parse, getters, layers
+│   └── goosefig.goose    # Public API: detect, parse, getters, layers
 ├── tests/
 │   ├── fixtures/
 │   │   ├── valid/       # basic.ini, basic.json, basic.toml (same values)
@@ -163,7 +163,7 @@ Content sniffing rules: `{` is JSON. `[` is TOML when the line is a table header
 Run from the repository root with the Goose compiler (`goose`):
 
 ```sh
-goose check src/goonfig.goose
+goose check src/goosefig.goose
 goose tests/test_ini.goose
 goose tests/test_json.goose
 goose tests/test_toml.goose

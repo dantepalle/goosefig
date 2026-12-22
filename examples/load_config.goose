@@ -1,10 +1,10 @@
-// goonfig example: load a config file and read typed values with defaults.
+// goosefig example: load a config file and read typed values with defaults.
 // Run from the repo root:
 //   goose examples/load_config.goose
 
 import std;
 import os;
-import goonfig from "../src";
+import goosefig from "../src";
 
 fn main() {
     let path = "tests/fixtures/valid/basic.toml";

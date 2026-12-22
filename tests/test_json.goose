@@ -3,7 +3,7 @@
 
 import std;
 import os;
-import goonfig from "../src";
+import goosefig from "../src";
 
 var passed = 0;
 var failed = 0;

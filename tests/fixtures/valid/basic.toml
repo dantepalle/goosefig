@@ -1,4 +1,4 @@
-# goonfig TOML fixture
+# goosefig TOML fixture
 [window]
 title = "Demo App"
 width = 1280
