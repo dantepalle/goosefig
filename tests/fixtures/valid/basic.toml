@@ -1,0 +1,9 @@
+# goonfig TOML fixture
+[window]
+title = "Demo App"
+width = 1280
+height = 720
+vsync = true
+
+[audio]
+master_volume = 0.8
